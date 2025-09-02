@@ -1,0 +1,21 @@
+version: '3.8'
+
+services: 
+  # Frontend Service (React/Static)
+  ecommerce_platform_be29e116-frontend:  
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecommerce_platform_be29e116-frontend
+    restart: unless-stopped
+    ports:
+      - "3010:3010"
+    environment:
+      - REACT_APP_API_URL=http://217.16.188.26:5001
+      - NODE_ENV=production
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

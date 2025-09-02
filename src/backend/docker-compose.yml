@@ -1,0 +1,22 @@
+version: '3.8'
+
+services: 
+  # Backend Service (FastAPI/Python)
+  ecommerce_platform_be29e116-backend:  
+    build:
+      context: ../..
+      dockerfile: src/backend/Dockerfile
+    container_name: ecommerce_platform_be29e116-backend
+    restart: unless-stopped
+    ports:
+      - "5001:5001"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=5001
+      - DEPLOYMENT_IP=217.16.188.26
+    networks:
+      - backend-network
+
+networks:
+  backend-network:
+    driver: bridge

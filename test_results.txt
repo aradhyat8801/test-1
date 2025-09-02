@@ -1,0 +1,142 @@
+=== Project Test Result ===
+Generated: 2025-09-02 08:04:18
+============================================================
+
+=== INTEGRATION TESTING RESULTS ===
+Total Tests: 8
+Passed: 1
+Failed: 5
+Skipped: 2
+Success Rate: 12.5%
+
+Test: Backend Health Check
+Status: FAILED
+Details: Backend not responding on http://localhost:5000/health
+Error: Backend health endpoint not accessible
+----------------------------------------
+
+Test: Frontend Server Availability
+Status: FAILED
+Details: Frontend not responding on http://localhost:3005
+Error: Frontend server not accessible
+----------------------------------------
+
+Test: API Root Endpoint
+Status: FAILED
+Details: Exception during API test: HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7d577f32e380>: Failed to establish a new connection: [Errno 111] Connection refused'))
+Error: HTTPConnectionPool(host='localhost', port=5000): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7d577f32e380>: Failed to establish a new connection: [Errno 111] Connection refused'))
+----------------------------------------
+
+Test: Database Schema Files
+Status: PASSED
+Details: Database schema files found: schema.sql, init.sql
+----------------------------------------
+
+Test: Project File Structure
+Status: FAILED
+Details: Missing required directories or files
+----------------------------------------
+
+Test: Test Plan Structure
+Status: FAILED
+Details: Test plan structure validation failed
+----------------------------------------
+
+Test: Test Data Integration
+Status: SKIPPED
+Details: No test data found in test plan
+----------------------------------------
+
+Test: Test Scenarios Validation
+Status: SKIPPED
+Details: No test scenarios found in test plan
+----------------------------------------
+
+=== DEPENDENCY INSTALLATION ERRORS ===
+ERROR: Invalid requirement: '__future__' (from line 3 of /app/generated_files/ecommerce_platform_be29e116/src/backend/requirements.txt)
+
+[notice] A new release of pip is available: 24.0 -> 25.2
+[notice] To update, run: python -m pip install --upgrade pip
+
+----------------------------------------
+
+=== TEST EXECUTION RESULTS ===
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-8.4.1, pluggy-1.6.0 -- /usr/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default' -> database=DirectoryBasedExampleDatabase('/app/generated_files/ecommerce_platform_be29e116/.hypothesis/examples')
+rootdir: /app
+configfile: pytest.ini
+plugins: anyio-4.10.0, langsmith-0.4.21, cov-6.2.1, asyncio-1.1.0, xdoctest-1.0.2, rerunfailures-13.0, shard-0.1.2, hypothesis-5.35.1, xdist-3.5.0, flakefinder-1.1.0
+asyncio: mode=auto, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 16 items
+Running 16 items in this shard: generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestAppInitialization::test_app_import, generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestAppInitialization::test_app_config, generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestBackendClasses::test_classes_exist, generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestBackendClasses::test_database_manager_if_exists, generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestBackendClasses::test_video_processor_if_exists, generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestBackendClasses::test_video_editor_api_if_exists, generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestAPIEndpoints::test_health_check, generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestAPIEndpoints::test_root_endpoint, generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestErrorHandling::test_404_handling, generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestErrorHandling::test_malformed_json, generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestDatabaseOperations::test_database_connection, generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestDatabaseOperations::test_project_creation, generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestVideoProcessing::test_video_processor_initialization, generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestVideoProcessing::test_video_export_functionality, generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestProjectManagement::test_create_project, generated_files/ecommerce_platform_be29e116/tests/test_backend.py::TestProjectManagement::test_add_clip
+
+tests/test_backend.py::TestAppInitialization::test_app_import SKIPPED    [  6%]
+tests/test_backend.py::TestAppInitialization::test_app_config SKIPPED    [ 12%]
+tests/test_backend.py::TestBackendClasses::test_classes_exist PASSED     [ 18%]
+tests/test_backend.py::TestBackendClasses::test_database_manager_if_exists SKIPPED [ 25%]
+tests/test_backend.py::TestBackendClasses::test_video_processor_if_exists SKIPPED [ 31%]
+tests/test_backend.py::TestBackendClasses::test_video_editor_api_if_exists SKIPPED [ 37%]
+tests/test_backend.py::TestAPIEndpoints::test_health_check SKIPPED (...) [ 43%]
+tests/test_backend.py::TestAPIEndpoints::test_root_endpoint SKIPPED      [ 50%]
+tests/test_backend.py::TestErrorHandling::test_404_handling SKIPPED      [ 56%]
+tests/test_backend.py::TestErrorHandling::test_malformed_json SKIPPED    [ 62%]
+tests/test_backend.py::TestDatabaseOperations::test_database_connection ERROR [ 68%]
+tests/test_backend.py::TestDatabaseOperations::test_project_creation ERROR [ 75%]
+tests/test_backend.py::TestVideoProcessing::test_video_processor_initialization SKIPPED [ 81%]
+tests/test_backend.py::TestVideoProcessing::test_video_export_functionality SKIPPED [ 87%]
+tests/test_backend.py::TestProjectManagement::test_create_project SKIPPED [ 93%]
+tests/test_backend.py::TestProjectManagement::test_add_clip SKIPPED      [100%]
+ERROR: Coverage failure: total of 11 is less than fail-under=70
+
+
+==================================== ERRORS ====================================
+______ ERROR at setup of TestDatabaseOperations.test_database_connection _______
+file /app/generated_files/ecommerce_platform_be29e116/tests/test_backend.py, line 160
+      def test_database_connection(self, temp_db):
+E       fixture 'temp_db' not found
+>       available fixtures: _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _session_scoped_runner, anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cov, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, no_cover, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, test_client, test_temp_db, testrun_uid, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory, worker_id, xdoctest_namespace
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/app/generated_files/ecommerce_platform_be29e116/tests/test_backend.py:160
+________ ERROR at setup of TestDatabaseOperations.test_project_creation ________
+file /app/generated_files/ecommerce_platform_be29e116/tests/test_backend.py, line 169
+      def test_project_creation(self, temp_db):
+E       fixture 'temp_db' not found
+>       available fixtures: _class_scoped_runner, _function_scoped_runner, _module_scoped_runner, _package_scoped_runner, _session_scoped_runner, anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cov, doctest_namespace, event_loop_policy, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, no_cover, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, test_client, test_temp_db, testrun_uid, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, unused_tcp_port, unused_tcp_port_factory, unused_udp_port, unused_udp_port_factory, worker_id, xdoctest_namespace
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/app/generated_files/ecommerce_platform_be29e116/tests/test_backend.py:169
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.10.12-final-0 _______________
+
+Name                  Stmts   Miss  Cover   Missing
+---------------------------------------------------
+src/backend/main.py      62     55    11%   26-144
+---------------------------------------------------
+TOTAL                    62     55    11%
+Coverage HTML written to dir htmlcov
+Coverage JSON written to file coverage.json
+FAIL Required test coverage of 70% not reached. Total coverage: 11.29%
+=========================== short test summary info ============================
+ERROR tests/test_backend.py::TestDatabaseOperations::test_database_connection
+ERROR tests/test_backend.py::TestDatabaseOperations::test_project_creation
+=================== 1 passed, 13 skipped, 2 errors in 0.10s ====================
+
+=== COVERAGE SUMMARY ===
+Total Coverage: 11.29%
+Covered Lines: 7
+Total Lines: 62
+Missing Lines: 55
+
+=== FILE COVERAGE DETAILS ===
+src/backend/main.py: 11.3%
+----------------------------------------
+
+=== TEST SUMMARY ===
+✅ Tests completed successfully
+Passed: 1
+Failed: 0
+Skipped: 13
+Total: 14

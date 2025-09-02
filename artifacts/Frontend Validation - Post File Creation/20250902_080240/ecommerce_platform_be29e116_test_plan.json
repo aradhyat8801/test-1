@@ -1,0 +1,263 @@
+{
+  "testObjectives": [
+    "Validate user registration and authentication flows",
+    "Ensure product browsing, searching, and filtering work correctly",
+    "Verify shopping cart add, view, and quantity handling",
+    "Confirm order creation and payment processing behavior",
+    "Check account features such as order history retrieval",
+    "Validate administrator product catalog management"
+  ],
+  "testCases": [
+    {
+      "id": "TC-001",
+      "relatedUserStory": "US-001",
+      "endpoint": "/api/v1/products",
+      "method": "GET",
+      "description": "Browse products filtered by category",
+      "input": {
+        "query": {
+          "category": "electronics",
+          "page": 1,
+          "limit": 20
+        }
+      },
+      "expectedOutput": {
+        "status": 200,
+        "body": {
+          "products": "array of product objects belonging to the electronics category",
+          "page": 1,
+          "limit": 20,
+          "total": "integer"
+        }
+      }
+    },
+    {
+      "id": "TC-002",
+      "relatedUserStory": "US-001",
+      "endpoint": "/api/v1/products",
+      "method": "GET",
+      "description": "Search products by keyword",
+      "input": {
+        "query": {
+          "search": "laptop"
+        }
+      },
+      "expectedOutput": {
+        "status": 200,
+        "body": {
+          "products": "array of product objects where name or description contains 'laptop'"
+        }
+      }
+    },
+    {
+      "id": "TC-003",
+      "relatedUserStory": "US-002",
+      "endpoint": "/api/v1/auth/register",
+      "method": "POST",
+      "description": "Register a new user with valid data",
+      "input": {
+        "body": {
+          "email": "testuser@example.com",
+          "password": "StrongPass!123",
+          "firstName": "Test",
+          "lastName": "User"
+        }
+      },
+      "expectedOutput": {
+        "status": 201,
+        "body": {
+          "message": "User registered successfully. Confirmation email sent."
+        }
+      }
+    },
+    {
+      "id": "TC-004",
+      "relatedUserStory": "US-002",
+      "endpoint": "/api/v1/auth/login",
+      "method": "POST",
+      "description": "Login with correct credentials",
+      "input": {
+        "body": {
+          "email": "testuser@example.com",
+          "password": "StrongPass!123"
+        }
+      },
+      "expectedOutput": {
+        "status": 200,
+        "body": {
+          "token": "JWT token string"
+        }
+      }
+    },
+    {
+      "id": "TC-005",
+      "relatedUserStory": "US-002",
+      "endpoint": "/api/v1/auth/login",
+      "method": "POST",
+      "description": "Login with incorrect password",
+      "input": {
+        "body": {
+          "email": "testuser@example.com",
+          "password": "WrongPass"
+        }
+      },
+      "expectedOutput": {
+        "status": 401,
+        "body": {
+          "error": "Invalid credentials"
+        }
+      }
+    },
+    {
+      "id": "TC-006",
+      "relatedUserStory": "US-003",
+      "endpoint": "/api/v1/cart/items",
+      "method": "POST",
+      "description": "Add a product to cart with sufficient inventory",
+      "precondition": "User is authenticated, productId 101 exists with inventory >= 5",
+      "input": {
+        "headers": {
+          "Authorization": "Bearer <valid_jwt>"
+        },
+        "body": {
+          "productId": 101,
+          "quantity": 2
+        }
+      },
+      "expectedOutput": {
+        "status": 200,
+        "body": {
+          "message": "Item added to cart",
+          "cart": {
+            "items": [
+              {
+                "productId": 101,
+                "quantity": 2
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "TC-007",
+      "relatedUserStory": "US-003",
+      "endpoint": "/api/v1/cart",
+      "method": "GET",
+      "description": "Retrieve current user's cart",
+      "precondition": "User has items in cart",
+      "input": {
+        "headers": {
+          "Authorization": "Bearer <valid_jwt>"
+        }
+      },
+      "expectedOutput": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "productId": 101,
+              "quantity": 2,
+              "price": "number",
+              "name": "string"
+            }
+          ],
+          "totalAmount": "number"
+        }
+      }
+    },
+    {
+      "id": "TC-008",
+      "relatedUserStory": "US-002",
+      "endpoint": "/api/v1/orders",
+      "method": "POST",
+      "description": "Create order with valid shipping and billing addresses",
+      "precondition": "User is authenticated, cart contains items",
+      "input": {
+        "headers": {
+          "Authorization": "Bearer <valid_jwt>"
+        },
+        "body": {
+          "shippingAddress": {
+            "line1": "123 Main St",
+            "city": "Metropolis",
+            "state": "NY",
+            "zip": "12345",
+            "country": "USA"
+          },
+          "billingAddress": {
+            "line1": "123 Main St",
+            "city": "Metropolis",
+            "state": "NY",
+            "zip": "12345",
+            "country": "USA"
+          }
+        }
+      },
+      "expectedOutput": {
+        "status": 201,
+        "body": {
+          "orderId": "string",
+          "status": "PendingPayment",
+          "totalAmount": "number",
+          "message": "Order created successfully"
+        }
+      }
+    },
+    {
+      "id": "TC-009",
+      "relatedUserStory": "US-004",
+      "feature": "Order History",
+      "description": "View order history for authenticated user",
+      "endpoint": "/api/v1/orders/history",
+      "method": "GET",
+      "precondition": "User has at least one completed order",
+      "input": {
+        "headers": {
+          "Authorization": "Bearer <valid_jwt>"
+        }
+      },
+      "expectedOutput": {
+        "status": 200,
+        "body": {
+          "orders": [
+            {
+              "orderId": "string",
+              "date": "ISO8601 date",
+              "status": "Delivered",
+              "totalAmount": "number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "TC-010",
+      "relatedUserStory": "US-003",
+      "feature": "Admin Product Management",
+      "description": "Admin adds a new product to catalog",
+      "endpoint": "/api/v1/admin/products",
+      "method": "POST",
+      "precondition": "Admin authenticated",
+      "input": {
+        "headers": {
+          "Authorization": "Bearer <admin_jwt>"
+        },
+        "body": {
+          "name": "Wireless Mouse",
+          "description": "Ergonomic wireless mouse",
+          "price": 29.99,
+          "category": "electronics",
+          "inventory": 100
+        }
+      },
+      "expectedOutput": {
+        "status": 201,
+        "body": {
+          "productId": "integer",
+          "message": "Product created successfully"
+        }
+      }
+    }
+  ]
+}

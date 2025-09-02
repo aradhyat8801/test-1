@@ -1,0 +1,10 @@
+# Auto-generated from code imports
+
+__future__
+Flask
+flask
+flask-cors
+flask_cors
+pytest
+SQLAlchemy
+Werkzeug

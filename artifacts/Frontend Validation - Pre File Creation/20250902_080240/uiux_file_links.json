@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "message": "Dynamic UI generated successfully",
+  "preview_links": {
+    "html": "http://localhost:8000/preview/1756799901146",
+    "react": "https://dev.ensomirai.frontend.beemyguest.jp/preview/1756799901146",
+    "web": "http://localhost:8000/preview/1756799901146",
+    "mobile": "http://localhost:8000/preview/1756799901146",
+    "id": "1756799901146"
+  },
+  "generated_at": "2025-09-02T07:58:21.146809",
+  "schema_received": {
+    "app_name": "E-Commerce Platform",
+    "pages_count": 5,
+    "modals_count": 2
+  }
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <title>E-Commerce Platform</title>
+            <link rel="stylesheet" href="styles.css" />
+            <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+        </head>
+        <body class="theme-dark">
+            <!-- Project Creation Modal -->
+            <div id="project-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                <h3><i class="fa-solid fa-plus-circle"></i> Create New Project</h3>
+                <button class="modal-close" onclick="closeProjectModal()">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+                </div>
+                <div class="modal-body">
+                <div class="form-group">
+                    <label for="project-name">
+                    <i class="fa-solid fa-tag"></i> Project Name:
+                    </label>
+                    <input type="text" id="project-name" placeholder="Enter project name" />
+                </div>
+                <div class="form-group">
+                    <label for="project-description">
+                    <i class="fa-solid fa-align-left"></i> Description (optional):
+                    </label>
+                    <textarea id="project-description" placeholder="Enter project description" rows="3"></textarea>
+                </div>
+                </div>
+                <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeProjectModal()">
+                    <i class="fa-solid fa-times"></i> Cancel
+                </button>
+                <button class="btn btn-success" onclick="createProject()">
+                    <i class="fa-solid fa-plus"></i> Create Project
+                </button>
+                </div>
+            </div>
+            </div>
+
+            <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-robot"></i>
+                <span>E-Commerce Platform</span>
+            </div>
+            <nav>
+                <a href="#dashboard" data-route>
+                <i class="fa-solid fa-gauge-high"></i> Dashboard
+                </a>
+                <a href="#projects" data-route>
+                <i class="fa-solid fa-diagram-project"></i> Projects
+                </a>
+                <a href="#about" data-route>
+                <i class="fa-solid fa-circle-info"></i> About
+                </a>
+            </nav>
+            </aside>
+            
+            <header class="topbar">
+            <div class="title">
+                 E-Commerce Platform
+            </div>
+            <div class="profile">
+                <i class="fa-solid fa-user-circle"></i> Profile
+            </div>
+            </header>
+            
+            <main class="main-area">
+            <section id="dashboard" class="route-section">
+                <h1><i class="fa-solid fa-gauge-high"></i> Dashboard</h1>
+                <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-file-lines"></i></div>
+                    <div class="kpi-title">Total Pages</div>
+                    <div id="kpi-total">5</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-window-maximize"></i></div>
+                    <div class="kpi-title">Modals</div>
+                    <div id="kpi-open">2</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-eye"></i></div>
+                    <div class="kpi-title">Preview</div>
+                    <div id="kpi-resolution">http://localhost:8000/preview/1756799901146</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon"><i class="fa-solid fa-heart"></i></div>
+                    <div class="kpi-title">Satisfaction</div>
+                    <div id="kpi-csat">-</div>
+                </div>
+                </div>
+                <div class="grid">
+                <div class="card">
+                    <h2><i class="fa-solid fa-heart-pulse"></i> Service Health</h2>
+                    <button id="check-health" class="btn btn-primary">
+                    <i class="fa-solid fa-stethoscope"></i> Check Health
+                    </button>
+                    <pre id="health-result">(click "Check Health" to query /health)</pre>
+                </div>
+                <div class="card">
+                    <h2><i class="fa-solid fa-chart-line"></i> Overview</h2>
+                    <div id="dashboard-stats" class="stats"></div>
+                </div>
+                </div>
+            </section>
+            
+            <section id="projects" class="route-section" hidden>
+                <div class="card">
+                <h2><i class="fa-solid fa-diagram-project"></i> Project Management</h2>
+                <div class="toolbar">
+                    <button id="btn-projects-refresh" class="btn btn-secondary">
+                    <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+                    <button id="btn-projects-create" class="btn btn-success">
+                    <i class="fa-solid fa-plus"></i> New Project
+                    </button>
+                </div>
+                <div id="projects-table" class="table">Loading...</div>
+                </div>
+            </section>
+            
+            <section id="about" class="route-section" hidden>
+                <div class="card">
+                <h2><i class="fa-solid fa-circle-info"></i> About</h2>
+                <p>To develop a functional e-commerce web application that allows users to browse products, add them to a cart, securely checkout, manage their accounts, and allows the administrator to manage orders and inventory.</p>
+                <ul>
+                    <li><i class="fa-solid fa-file-lines"></i> Pages: 5</li>
+                    <li><i class="fa-solid fa-window-maximize"></i> Modals: 2</li>
+                    <li><i class="fa-solid fa-eye"></i> Preview: <a href="http://localhost:8000/preview/1756799901146" target="_blank">Open</a></li>
+                </ul>
+                </div>
+            </section>
+            </main>
+            
+            <script>window.BACKEND_API_URL = 'http://217.16.188.26:5001';</script>
+            <script src="app.js"></script>
+        </body>
+        </html>

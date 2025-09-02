@@ -1,0 +1,189 @@
+{
+  "project_id": "ecommerce_platform_be29e116",
+  "generation_start": "2025-09-02T07:58:13.054661",
+  "phases": {
+    "Test Plan": {
+      "start_time": "2025-09-02T07:58:20.816584",
+      "progress": 100,
+      "status": "completed"
+    },
+    "UI Generation": {
+      "start_time": "2025-09-02T07:58:21.148474",
+      "progress": 100,
+      "status": "failed: code generation unsuccessful"
+    },
+    "Code Generation": {
+      "start_time": "2025-09-02T08:02:40.512131",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Frontend Validation": {
+      "start_time": "2025-09-02T08:02:40.528155",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Frontend Deployment": {
+      "start_time": "2025-09-02T08:02:40.530335",
+      "progress": 100,
+      "status": "deployment-failed"
+    },
+    "Backend Validation": {
+      "start_time": "2025-09-02T08:02:40.530480",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Integration Testing": {
+      "start_time": "2025-09-02T08:04:11.956370",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Test Generation": {
+      "start_time": "2025-09-02T08:04:11.971071",
+      "progress": 100,
+      "status": "completed"
+    },
+    "Test Execution": {
+      "start_time": "2025-09-02T08:04:18.877824",
+      "progress": 100,
+      "status": "completed"
+    }
+  },
+  "fixes_applied": [
+    {
+      "timestamp": "2025-09-02T08:02:40.514600",
+      "phase": "Frontend Validation",
+      "file": "unknown",
+      "issue": "Missing Essential File",
+      "fix_applied": "Auto-fixed via deployment_resolver agent",
+      "strategy_used": "deployment_agent_auto_fix",
+      "success": true
+    },
+    {
+      "timestamp": "2025-09-02T08:02:40.514836",
+      "phase": "Frontend Validation",
+      "file": "unknown",
+      "issue": "Missing Essential File",
+      "fix_applied": "Auto-fixed via deployment_resolver agent",
+      "strategy_used": "deployment_agent_auto_fix",
+      "success": true
+    },
+    {
+      "timestamp": "2025-09-02T08:02:40.515091",
+      "phase": "Frontend Validation",
+      "file": "unknown",
+      "issue": "Missing Essential File",
+      "fix_applied": "Auto-fixed via deployment_resolver agent",
+      "strategy_used": "deployment_agent_auto_fix",
+      "success": true
+    },
+    {
+      "timestamp": "2025-09-02T08:02:40.515183",
+      "phase": "Frontend Validation",
+      "file": "unknown",
+      "issue": "Missing Essential File",
+      "fix_applied": "Auto-fix attempt 1 failed",
+      "strategy_used": "deployment_agent_auto_fix",
+      "success": false
+    },
+    {
+      "timestamp": "2025-09-02T08:02:40.515232",
+      "phase": "Frontend Validation",
+      "file": "unknown",
+      "issue": "Missing Essential File",
+      "fix_applied": "Auto-fix attempt 2 failed",
+      "strategy_used": "deployment_agent_auto_fix",
+      "success": false
+    },
+    {
+      "timestamp": "2025-09-02T08:02:40.515283",
+      "phase": "Frontend Validation",
+      "file": "unknown",
+      "issue": "Missing Essential File",
+      "fix_applied": "Auto-fix attempt 3 failed",
+      "strategy_used": "deployment_agent_auto_fix",
+      "success": false
+    },
+    {
+      "timestamp": "2025-09-02T08:02:40.515331",
+      "phase": "Frontend Validation",
+      "file": "unknown",
+      "issue": "Missing Essential File",
+      "fix_applied": "Auto-fix attempt 4 failed",
+      "strategy_used": "deployment_agent_auto_fix",
+      "success": false
+    },
+    {
+      "timestamp": "2025-09-02T08:02:40.515377",
+      "phase": "Frontend Validation",
+      "file": "unknown",
+      "issue": "Missing Essential File",
+      "fix_applied": "Auto-fix attempt 5 failed",
+      "strategy_used": "deployment_agent_auto_fix",
+      "success": false
+    },
+    {
+      "timestamp": "2025-09-02T08:02:40.515431",
+      "phase": "Frontend Validation",
+      "file": "unknown",
+      "issue": "Missing Essential File",
+      "fix_applied": "Auto-fix attempt 6 failed",
+      "strategy_used": "deployment_agent_auto_fix",
+      "success": false
+    },
+    {
+      "timestamp": "2025-09-02T08:02:40.520177",
+      "phase": "Frontend Validation",
+      "file": "src/components/DashboardPage.js",
+      "issue": "Missing essential React file",
+      "fix_applied": "Created src/components/DashboardPage.js with React component content",
+      "strategy_used": "essential_file_creation",
+      "success": true
+    },
+    {
+      "timestamp": "2025-09-02T08:02:40.520296",
+      "phase": "Frontend Validation",
+      "file": "src/components/CustomerCasesPage.js",
+      "issue": "Missing essential React file",
+      "fix_applied": "Created src/components/CustomerCasesPage.js with React component content",
+      "strategy_used": "essential_file_creation",
+      "success": true
+    },
+    {
+      "timestamp": "2025-09-02T08:02:40.520392",
+      "phase": "Frontend Validation",
+      "file": "src/components/KnowledgeBasePage.js",
+      "issue": "Missing essential React file",
+      "fix_applied": "Created src/components/KnowledgeBasePage.js with React component content",
+      "strategy_used": "essential_file_creation",
+      "success": true
+    },
+    {
+      "timestamp": "2025-09-02T08:02:40.520505",
+      "phase": "Frontend Validation",
+      "file": "src/components/ReportsPage.js",
+      "issue": "Missing essential React file",
+      "fix_applied": "Created src/components/ReportsPage.js with React component content",
+      "strategy_used": "essential_file_creation",
+      "success": true
+    }
+  ],
+  "phase_interdependencies": [],
+  "artifact_snapshots": {
+    "Frontend Validation - Pre File Creation": "/app/generated_files/ecommerce_platform_be29e116/artifacts/Frontend Validation - Pre File Creation/20250902_080240",
+    "Frontend Validation - Post File Creation": "/app/generated_files/ecommerce_platform_be29e116/artifacts/Frontend Validation - Post File Creation/20250902_080240"
+  },
+  "fix_strategy_rankings": {
+    "deployment_agent_auto_fix": {
+      "success_count": 3,
+      "total_count": 9
+    },
+    "essential_file_creation": {
+      "success_count": 4,
+      "total_count": 4
+    }
+  },
+  "generation_end": "2025-09-02T08:04:18.878232",
+  "total_fixes_applied": 13,
+  "successful_fixes": 7,
+  "success_rate": 0.5384615384615384
+}
