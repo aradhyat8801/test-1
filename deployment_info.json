@@ -1,22 +1,9 @@
 {
-  "project_name": "ecommerce_platform_be29e116",
-  "deployment_ip": "217.16.188.26",
-  "services": {
-    "frontend": {
-      "container_name": "ecommerce_platform_be29e116-frontend",
-      "port": 3010,
-      "url": "http://217.16.188.26:3010"
-    },
-    "backend": {
-      "container_name": "ecommerce_platform_be29e116-backend",
-      "port": 5001,
-      "url": "http://217.16.188.26:5001"
-    }
-  },
-  "docker_commands": {
-    "build_and_run": "docker-compose up --build -d",
-    "stop": "docker-compose down",
-    "logs_frontend": "docker logs ecommerce_platform_be29e116-frontend",
-    "logs_backend": "docker logs ecommerce_platform_be29e116-backend"
-  }
+  "deployment_status": "success",
+  "deployment_url": "http://217.16.188.26:3011",
+  "deployment_time": "2025-09-02T08:09:02.178171",
+  "container_ids": [
+    "c03753fa8abed0c1dbf056206d7e514c42c4440ea0fd6501c74060786995bb30"
+  ],
+  "deployment_type": "docker-compose"
 }
